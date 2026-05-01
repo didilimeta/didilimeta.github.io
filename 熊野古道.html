@@ -1,0 +1,3090 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>関西旅行案内 · 昭和レトロ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700;900&family=Noto+Serif+SC:wght@400;600;700&family=Special+Elite&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@1,300;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:    #F5EDD6;
+  --cream2:   #EDE0C0;
+  --cream3:   #E2D0A2;
+  --paper:    #FAF4E4;
+  --ink:      #1E1208;
+  --ink2:     #3A2810;
+  --rust:     #B84C2A;
+  --rust2:    #8C3518;
+  --teal:     #2A6B6B;
+  --teal2:    #1A4848;
+  --gold:     #B8892A;
+  --gold2:    #8C6418;
+  --moss:     #4A6B2A;
+  --brown:    #6B4A1E;
+  --red:      #C03020;
+  --stamp-r:  rgba(192,48,32,0.85);
+  --stamp-b:  rgba(42,107,107,0.85);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Noto Serif SC', 'Libre Baskerville', serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.6;
+}
+
+/* ── COVER PAGE ── */
+.cover {
+  min-height: 100vh;
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 2rem;
+}
+
+/* Aged paper background */
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 30% 40%, rgba(184,137,42,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 75% 65%, rgba(184,76,42,0.05) 0%, transparent 55%),
+    radial-gradient(ellipse 120% 80% at 50% 50%, #2A1A08 0%, #0E0804 100%);
+}
+
+/* Subtle vignette */
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 85% 75% at 50% 50%, transparent 50%, rgba(0,0,0,0.35) 100%);
+  pointer-events: none;
+}
+
+/* Decorative border lines */
+.cover-border {
+  position: absolute;
+  inset: 24px;
+  border: 1px solid rgba(184,137,42,0.3);
+  pointer-events: none;
+}
+.cover-border::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 2px solid rgba(184,137,42,0.5);
+}
+.cover-border::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(184,137,42,0.2);
+}
+
+/* Corner ornaments */
+.corner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-color: var(--gold);
+  border-style: solid;
+  opacity: 0.6;
+}
+.corner-tl { top: 30px; left: 30px; border-width: 2px 0 0 2px; }
+.corner-tr { top: 30px; right: 30px; border-width: 2px 2px 0 0; }
+.corner-bl { bottom: 30px; left: 30px; border-width: 0 0 2px 2px; }
+.corner-br { bottom: 30px; right: 30px; border-width: 0 2px 2px 0; }
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 700px;
+}
+
+.cover-year {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.6em;
+  color: var(--gold);
+  margin-bottom: 2rem;
+  opacity: 0.8;
+}
+
+.cover-ja-title {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 10vw, 7rem);
+  color: var(--cream);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  text-shadow: 3px 3px 0 rgba(184,137,42,0.3);
+  letter-spacing: 0.1em;
+}
+
+.cover-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  justify-content: center;
+}
+
+.cover-divider-line {
+  flex: 1;
+  max-width: 120px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold));
+}
+.cover-divider-line:last-child {
+  background: linear-gradient(to left, transparent, var(--gold));
+}
+
+.cover-diamond {
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.cover-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.15rem, 3.2vw, 1.85rem);
+  color: rgba(245,237,214,0.72);
+  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
+  margin-bottom: 2.5rem;
+}
+
+.cover-route {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.cover-route-city {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.9rem;
+  color: var(--cream2);
+  letter-spacing: 0.2em;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgba(184,137,42,0.4);
+}
+
+.cover-route-arrow {
+  color: var(--gold);
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+.cover-dates {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  color: rgba(245,237,214,0.5);
+}
+
+/* Red stamp */
+.stamp {
+  position: absolute;
+  border: 3px solid var(--stamp-r);
+  border-radius: 4px;
+  padding: 0.5rem 0.8rem;
+  transform: rotate(-12deg);
+  color: var(--stamp-r);
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  opacity: 0.85;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.stamp-approved {
+  bottom: 80px;
+  right: 80px;
+  font-size: 0.7rem;
+}
+
+/* ── MAIN CONTENT WRAPPER ── */
+.main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ── SECTION TITLE (newspaper style) ── */
+.section-title {
+  text-align: center;
+  padding: 4rem 0 2rem;
+  position: relative;
+}
+
+.section-title::before,
+.section-title::after {
+  content: '';
+  display: block;
+  height: 3px;
+  background: var(--ink);
+  margin-bottom: 0.3rem;
+}
+.section-title::before { margin-bottom: 2px; }
+.section-title::after {
+  height: 1px;
+  margin-top: 0.3rem;
+}
+
+.section-title h2 {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: clamp(1.4rem, 4vw, 2.2rem);
+  letter-spacing: 0.3em;
+  color: var(--ink);
+  padding: 0.5rem 0;
+}
+
+.section-title .sub {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  color: var(--brown);
+  margin-top: 0.3rem;
+}
+
+/* ── OVERVIEW TABLE (ticket-like) ── */
+.ticket-strip {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 1.5rem 2rem;
+  margin: 0 0 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.ticket-strip::before {
+  content: '旅行案内';
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 4rem;
+  opacity: 0.05;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+}
+
+/* Perforation effect */
+.ticket-strip::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0px, var(--ink) 8px,
+    var(--cream) 8px, var(--cream) 12px
+  );
+}
+
+.ticket-inner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.ticket-item {
+  border-left: 1px solid rgba(245,237,214,0.2);
+  padding-left: 1rem;
+}
+
+.ticket-label {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.ticket-value {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.95rem;
+  color: var(--cream);
+  line-height: 1.4;
+}
+
+/* ── DAY CARDS (newspaper column style) ── */
+.days-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.day-entry {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  border-top: 2px solid var(--ink);
+  min-height: 0;
+  position: relative;
+}
+
+.day-entry:last-child {
+  border-bottom: 2px solid var(--ink);
+}
+
+/* Day number column */
+.day-num-col {
+  background: var(--ink);
+  color: var(--cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 1.5rem 0.5rem 1.5rem;
+  text-align: center;
+  position: relative;
+}
+
+.day-entry.kumano-day .day-num-col {
+  background: var(--rust2);
+}
+
+.day-entry.return-day .day-num-col {
+  background: var(--teal2);
+}
+
+.day-num-ja {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--cream);
+}
+
+.day-num-label {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-top: 0.2rem;
+  text-transform: uppercase;
+}
+
+.day-num-col { transition: filter 0.2s ease; }
+.day-entry:hover .day-num-col { filter: brightness(1.12); }
+
+.day-num-date {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.65rem;
+  color: rgba(245,237,214,0.5);
+  margin-top: 0.5rem;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.1em;
+}
+
+/* Day content column */
+.day-content {
+  padding: 1.5rem 1.8rem;
+  background: var(--paper);
+  border-left: 4px solid var(--ink);
+  position: relative;
+}
+
+.day-entry.kumano-day .day-content {
+  background: #F5EDE0;
+  border-left-color: var(--rust2);
+}
+
+.day-entry.return-day .day-content {
+  background: #E8F0EE;
+  border-left-color: var(--teal2);
+}
+
+.day-headline {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--cream3);
+}
+
+.day-entry.kumano-day .day-headline {
+  color: var(--rust2);
+  border-bottom-color: rgba(184,76,42,0.2);
+}
+
+/* Transport line */
+.transport-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--brown);
+  background: var(--cream2);
+  padding: 0.5rem 0.8rem;
+  margin-bottom: 1rem;
+  border-left: 3px solid var(--gold);
+}
+
+.transport-line strong { color: var(--ink2); }
+.t-arrow { color: var(--rust); font-weight: bold; }
+
+/* Spots in 2-col layout */
+.spots-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem 1.6rem;
+}
+
+.spot-item {
+  padding: 0.6rem 0;
+  border-bottom: 1px dotted var(--cream3);
+}
+
+.spot-item:last-child { border-bottom: none; }
+
+.spot-name {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ink2);
+  margin-bottom: 0.2rem;
+}
+
+.spot-desc {
+  font-size: 0.77rem;
+  color: var(--brown);
+  line-height: 1.55;
+}
+
+/* ── TRANSFER MINI CARDS ── */
+.transfer-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.7rem;
+  margin-top: 0.9rem;
+}
+
+.transfer-mini-card {
+  background: rgba(226,208,162,0.2);
+  border: 1px solid var(--cream3);
+  padding: 0.65rem 0.75rem;
+}
+
+.transfer-mini-title {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.transfer-mini-desc {
+  font-size: 0.73rem;
+  color: var(--ink2);
+  line-height: 1.6;
+}
+
+/* ── TRANSFER ROUTE CARDS ── */
+.transfer-route-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.transfer-route-card {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--cream3);
+}
+
+.transfer-route-head {
+  background: var(--ink2);
+  color: var(--cream);
+  padding: 0.6rem 0.85rem;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.transfer-route-body {
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.transfer-route-item {
+  border-bottom: 1px dotted var(--cream3);
+  padding-bottom: 0.6rem;
+}
+
+.transfer-route-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.transfer-route-item-title {
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+
+.transfer-route-line {
+  font-size: 0.74rem;
+  color: var(--ink2);
+  line-height: 1.65;
+}
+
+/* ── KUMANO SPECIAL ── */
+.kumano-feature {
+  background: var(--rust2);
+  color: var(--cream);
+  margin: 1rem -1.8rem -1.5rem;
+  padding: 1.5rem 1.8rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.kumano-feature::before {
+  content: '熊野';
+  position: absolute;
+  right: -15px;
+  bottom: -30px;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 8rem;
+  opacity: 0.07;
+  line-height: 1;
+  color: white;
+}
+
+.kumano-feature-title {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(245,237,214,0.25);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.kumano-route-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+  font-size: 0.8rem;
+}
+
+.k-node {
+  background: rgba(245,237,214,0.15);
+  border: 1px solid rgba(245,237,214,0.3);
+  padding: 0.3rem 0.7rem;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.78rem;
+}
+
+.k-arrow { color: rgba(245,237,214,0.5); }
+
+.kumano-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0.6rem;
+}
+
+.k-tip {
+  font-size: 0.73rem;
+  color: rgba(245,237,214,0.85);
+  display: flex;
+  gap: 0.4rem;
+  line-height: 1.5;
+  background: rgba(0,0,0,0.15);
+  padding: 0.5rem 0.7rem;
+}
+
+.k-tip-icon { flex-shrink: 0; }
+
+/* ── PRACTICAL INFO (newspaper classified ads style) ── */
+.classifieds {
+  background: var(--cream2);
+  border-top: 3px double var(--ink);
+  border-bottom: 3px double var(--ink);
+  padding: 3rem 0;
+  margin: 3rem 0;
+}
+
+.classifieds-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.classifieds-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.classifieds-header .big {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  letter-spacing: 0.4em;
+  color: var(--ink);
+  display: block;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 0.4rem 0;
+}
+
+.classifieds-header .small {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--brown);
+  margin-top: 0.4rem;
+}
+
+.classifieds-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0;
+  border: 1px solid var(--ink);
+}
+
+.class-col {
+  padding: 1.3rem 1.2rem;
+  border-right: 1px solid var(--ink);
+  position: relative;
+}
+
+.class-col:last-child { border-right: none; }
+
+.class-col-title {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--ink);
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.class-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.class-list li {
+  font-size: 0.76rem;
+  color: var(--ink2);
+  line-height: 1.5;
+  padding-left: 0.8rem;
+  position: relative;
+}
+
+.class-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--rust);
+  font-size: 0.65rem;
+  top: 0.05rem;
+}
+
+.class-list strong { color: var(--ink); }
+
+/* ── ACCOMMODATION (postcard style) ── */
+.postcards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin: 0 0 4rem;
+}
+
+.postcard {
+  background: var(--paper);
+  border: 1px solid var(--cream3);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 3px 3px 0 var(--cream3), 4px 4px 0 var(--cream2);
+}
+
+.postcard-top {
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--rust) 0, var(--rust) 10px,
+    var(--teal) 10px, var(--teal) 20px,
+    var(--gold) 20px, var(--gold) 30px
+  );
+}
+
+.postcard-body {
+  padding: 1.2rem 1.2rem 1.5rem;
+}
+
+.postcard-city {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 1.3rem;
+  color: var(--ink);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.2rem;
+}
+
+.postcard-nights {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--brown);
+  margin-bottom: 0.8rem;
+  border-bottom: 1px dotted var(--cream3);
+  padding-bottom: 0.6rem;
+}
+
+.postcard-info {
+  font-size: 0.75rem;
+  color: var(--ink2);
+  line-height: 1.7;
+}
+
+.postcard-info strong { color: var(--rust2); }
+
+/* Postmark stamp decoration */
+.postmark {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid rgba(42,107,107,0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.55rem;
+  color: rgba(42,107,107,0.4);
+  text-align: center;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  color: rgba(245,237,214,0.5);
+  text-align: center;
+  padding: 3rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+footer::before {
+  content: '旅';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 15rem;
+  opacity: 0.03;
+  color: var(--cream);
+  line-height: 1;
+}
+
+.footer-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-title {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 1.2rem;
+  letter-spacing: 0.4em;
+  color: var(--cream2);
+  margin-bottom: 0.5rem;
+}
+
+.footer-sub {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+
+.footer-divider {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin: 1rem auto;
+  opacity: 0.4;
+}
+
+.footer-note {
+  font-size: 0.7rem;
+  color: rgba(245,237,214,0.25);
+  letter-spacing: 0.1em;
+}
+
+/* ── SANZAN (Three Shrines) ── */
+.sanzan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0;
+  border: 1px solid var(--ink);
+  margin-bottom: 2rem;
+}
+
+.sanzan-card {
+  padding: 1.5rem 1.3rem;
+  border-right: 1px solid var(--ink);
+  position: relative;
+  background: var(--paper);
+}
+
+.sanzan-card:last-child { border-right: none; }
+
+.sanzan-card.hongu   { border-top: 4px solid var(--moss); }
+.sanzan-card.hayatama { border-top: 4px solid var(--teal); }
+.sanzan-card.nachi   { border-top: 4px solid var(--rust); }
+.sanzan-card.hongu:hover    { border-top-width: 6px; }
+.sanzan-card.hayatama:hover { border-top-width: 6px; }
+.sanzan-card.nachi:hover    { border-top-width: 6px; }
+.sanzan-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-top-width 0.2s ease; }
+
+.sanzan-num {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 3rem;
+  opacity: 0.06;
+  position: absolute;
+  right: 0.8rem;
+  top: 0.5rem;
+  line-height: 1;
+}
+
+.sanzan-title {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+
+.sanzan-sub {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--stone);
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px dotted var(--cream3);
+}
+
+.sanzan-body {
+  font-size: 0.78rem;
+  color: var(--ink2);
+  line-height: 1.75;
+}
+
+.sanzan-body strong { color: var(--rust2); }
+
+/* ── MYTH BOX ── */
+.myth-box {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 1.5rem 1.8rem;
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.myth-box::before {
+  content: '神話';
+  position: absolute;
+  right: -10px;
+  bottom: -20px;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 6rem;
+  opacity: 0.05;
+  color: var(--cream);
+  line-height: 1;
+}
+
+.myth-box-title {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(184,137,42,0.3);
+}
+
+.myth-box p {
+  font-size: 0.8rem;
+  line-height: 1.8;
+  color: rgba(245,237,214,0.85);
+}
+
+.myth-box strong { color: var(--gold); }
+
+/* ── PHOTO TIPS TABLE ── */
+.photo-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  margin-bottom: 1.5rem;
+}
+
+.photo-table th {
+  background: var(--ink2);
+  color: var(--cream);
+  padding: 0.6rem 1rem;
+  text-align: left;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+}
+
+.photo-table td {
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--cream3);
+  font-size: 0.78rem;
+  color: var(--ink2);
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.photo-table tr:last-child td { border-bottom: none; }
+.photo-table tr:nth-child(even) td { background: rgba(226,208,162,0.2); }
+.photo-table td:first-child { font-weight: 700; color: var(--rust2); white-space: nowrap; }
+
+/* ── JAPANESE PHRASEBOOK ── */
+.phrase-section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+.phrase-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+
+.phrase-table th {
+  background: var(--rust2);
+  color: var(--cream);
+  padding: 0.6rem 1rem;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-align: left;
+}
+
+.phrase-table td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--cream3);
+  font-size: 0.78rem;
+  vertical-align: middle;
+}
+
+.phrase-table tr:last-child td { border-bottom: none; }
+.phrase-table tr:nth-child(even) td { background: rgba(226,208,162,0.15); }
+.phrase-table td:first-child { color: var(--brown); white-space: nowrap; font-weight: 700; }
+.phrase-table td:nth-child(2) { font-family: 'Noto Serif JP', serif; color: var(--ink); }
+.phrase-table td:nth-child(3) { color: var(--stone); font-style: italic; font-size: 0.72rem; }
+
+/* ── SCROLL PROGRESS BAR ── */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--rust2), var(--gold), var(--rust));
+  z-index: 3000;
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+/* ── BACK TO TOP ── */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem; right: 2rem;
+  width: 46px; height: 46px;
+  background: var(--ink);
+  border: 1px solid rgba(184,137,42,0.35);
+  color: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.1rem;
+  z-index: 1500;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s ease, border-color 0.2s ease;
+  pointer-events: none;
+  user-select: none;
+}
+.back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.back-to-top:hover { background: var(--rust2); border-color: rgba(184,137,42,0.6); }
+
+/* ── COVER ENTRANCE ANIMATIONS ── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.cover-year     { animation: fade-up 0.7s ease 0.2s both; }
+.cover-ja-title { animation: fade-up 0.8s ease 0.38s both; }
+.cover-divider  { animation: fade-in 0.7s ease 0.6s both; }
+.cover-subtitle { animation: fade-up 0.7s ease 0.72s both; }
+.cover-route    { animation: fade-up 0.7s ease 0.9s both; }
+.cover-dates    { animation: fade-up 0.6s ease 1.05s both; }
+
+/* ── STAMP ENTRANCE ── */
+@keyframes stamp-in {
+  0%   { opacity: 0; transform: rotate(-12deg) scale(1.6); }
+  55%  { transform: rotate(-12deg) scale(0.92); opacity: 1; }
+  75%  { transform: rotate(-12deg) scale(1.06); }
+  100% { transform: rotate(-12deg) scale(1); opacity: 0.85; }
+}
+.stamp-approved { animation: stamp-in 0.75s cubic-bezier(.175,.885,.32,1.275) 1.2s both; }
+
+/* ── COVER DIAMOND PULSE ── */
+@keyframes pulse {
+  0%, 100% { transform: rotate(45deg) scale(1); }
+  50%       { transform: rotate(45deg) scale(1.4); }
+}
+.cover-diamond                { animation: pulse 2.8s ease infinite; }
+.cover-diamond:nth-child(3)   { animation-delay: 0.9s; }
+.cover-diamond:nth-child(5)   { animation-delay: 0.45s; }
+
+/* ── TICKET SHIMMER ── */
+@keyframes shimmer {
+  0%   { transform: translateX(-120%); }
+  100% { transform: translateX(500%); }
+}
+.ticket-strip {
+  overflow: hidden;
+}
+.ticket-strip::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 25%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(184,137,42,0.07), transparent);
+  animation: shimmer 5s ease-in-out infinite 1.5s;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── KEY INFO MODULE ── */
+.keyinfo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 2px solid var(--ink);
+  margin-bottom: 3rem;
+}
+
+.keyinfo-flight {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.keyinfo-hotels {
+  background: var(--paper);
+  border-left: 2px solid var(--ink);
+}
+
+.keyinfo-head {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  padding: 0.65rem 1.1rem;
+  border-bottom: 1px solid rgba(245,237,214,0.12);
+  color: var(--gold);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.keyinfo-hotels .keyinfo-head {
+  color: var(--ink);
+  border-bottom-color: var(--cream3);
+}
+
+.flight-row {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid rgba(245,237,214,0.07);
+  transition: background 0.2s ease;
+}
+.flight-row:last-child { border-bottom: none; }
+.flight-row:hover { background: rgba(255,255,255,0.03); }
+
+.flight-num {
+  font-family: 'Special Elite', monospace;
+  font-size: 1.05rem;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  min-width: 68px;
+  padding-top: 0.05rem;
+}
+
+.flight-detail {
+  font-size: 0.75rem;
+  line-height: 1.75;
+  color: rgba(245,237,214,0.82);
+}
+.flight-detail strong { color: var(--cream); font-weight: 700; }
+.flight-detail .flight-route {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.85rem;
+  color: var(--cream);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.15rem;
+  display: block;
+}
+
+.hotel-row {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  padding: 0.72rem 1.1rem;
+  border-bottom: 1px dotted var(--cream3);
+  transition: background 0.15s ease;
+}
+.hotel-row:last-child { border-bottom: none; }
+.hotel-row:hover { background: rgba(226,208,162,0.2); }
+
+.hotel-dates {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  color: var(--brown);
+  white-space: nowrap;
+  min-width: 58px;
+  padding-top: 0.2rem;
+  line-height: 1.4;
+}
+
+.hotel-info-name {
+  font-size: 0.8rem;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.5;
+  font-family: 'Noto Serif SC', serif;
+}
+.hotel-info-sub {
+  font-size: 0.68rem;
+  color: var(--brown);
+  font-weight: 400;
+  margin-top: 0.1rem;
+}
+
+/* ── WEATHER MODULE ── */
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.weather-card {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--cream3);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.weather-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 4px 8px 0 var(--cream3), 5px 9px 0 rgba(0,0,0,0.04);
+}
+
+.weather-card.rain { border-top: 4px solid var(--teal); }
+.weather-card.hike { border-top: 4px solid var(--rust2); }
+.weather-card.cloud { border-top: 4px solid var(--gold); }
+
+.weather-date {
+  font-family: 'Special Elite', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--brown);
+  padding: 0.75rem 0.9rem 0.2rem;
+}
+
+.weather-place {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 0.95rem;
+  color: var(--ink);
+  padding: 0 0.9rem;
+  margin-bottom: 0.45rem;
+}
+
+.weather-main {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0 0.9rem 0.55rem;
+  border-bottom: 1px dotted var(--cream3);
+}
+
+.weather-icon {
+  font-size: 1.15rem;
+}
+
+.weather-temp {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: var(--rust2);
+}
+
+.weather-cond {
+  font-size: 0.72rem;
+  color: var(--brown);
+}
+
+.weather-body {
+  padding: 0.65rem 0.9rem 0.85rem;
+  font-size: 0.74rem;
+  line-height: 1.65;
+  color: var(--ink2);
+}
+
+.weather-body strong {
+  color: var(--ink);
+}
+
+.weather-note {
+  background: var(--cream2);
+  border-left: 4px solid var(--gold);
+  padding: 0.9rem 1rem;
+  margin: 0 0 3rem;
+  font-size: 0.76rem;
+  color: var(--ink2);
+  line-height: 1.7;
+}
+
+/* ── OMAKASE CANDIDATES ── */
+.omakase-board {
+  margin-top: 1rem;
+  background: var(--ink);
+  color: var(--cream);
+  border: 1px solid rgba(184,137,42,0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.day1-omakase {
+  display: none;
+}
+
+.omakase-board::before {
+  content: '鮨';
+  position: absolute;
+  right: -0.4rem;
+  bottom: -2.2rem;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 8rem;
+  line-height: 1;
+  color: rgba(245,237,214,0.04);
+  pointer-events: none;
+}
+
+.omakase-head {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid rgba(245,237,214,0.12);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.omakase-title {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 0.92rem;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+
+.omakase-sub {
+  font-size: 0.68rem;
+  color: rgba(245,237,214,0.58);
+  letter-spacing: 0.08em;
+}
+
+.sushi-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  position: relative;
+  z-index: 1;
+}
+
+.sushi-card {
+  background: rgba(250,244,228,0.06);
+  border: 1px solid rgba(245,237,214,0.18);
+  padding: 0.8rem;
+  display: grid;
+  grid-template-columns: minmax(160px, 0.9fr) minmax(220px, 1.25fr) minmax(170px, 0.9fr);
+  align-items: start;
+  column-gap: 1rem;
+  row-gap: 0.65rem;
+  transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+}
+
+.sushi-card:hover {
+  transform: translateY(-4px);
+  background: rgba(250,244,228,0.1);
+  border-color: rgba(184,137,42,0.55);
+}
+
+.sushi-card.recommend {
+  border-color: rgba(184,137,42,0.75);
+  box-shadow: inset 0 0 0 1px rgba(184,137,42,0.2);
+}
+
+.sushi-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.sushi-name {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 900;
+  font-size: 0.88rem;
+  color: var(--cream);
+  line-height: 1.35;
+}
+
+.sushi-area {
+  font-size: 0.65rem;
+  color: rgba(245,237,214,0.55);
+  margin-top: 0.15rem;
+}
+
+.sushi-score {
+  font-family: 'Special Elite', monospace;
+  color: var(--gold);
+  border: 1px solid rgba(184,137,42,0.45);
+  padding: 0.18rem 0.35rem;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.sushi-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  font-size: 0.66rem;
+  color: rgba(245,237,214,0.74);
+}
+
+.sushi-meta span {
+  background: rgba(0,0,0,0.18);
+  padding: 0.32rem 0.42rem;
+  line-height: 1.45;
+}
+
+.sushi-advice {
+  font-size: 0.7rem;
+  line-height: 1.65;
+  color: rgba(245,237,214,0.82);
+}
+
+.sushi-tag {
+  display: inline-flex;
+  width: fit-content;
+  border: 1px solid rgba(184,137,42,0.38);
+  color: var(--gold);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  padding: 0.18rem 0.42rem;
+}
+
+.sushi-link {
+  margin-top: 0.55rem;
+  font-size: 0.68rem;
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(184,137,42,0.65);
+  width: fit-content;
+}
+
+.sushi-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.sushi-link:hover {
+  color: var(--cream);
+  border-bottom-color: var(--cream);
+}
+
+.omakase-note {
+  position: relative;
+  z-index: 1;
+  padding: 0 0.9rem 0.9rem;
+  font-size: 0.68rem;
+  color: rgba(245,237,214,0.6);
+  line-height: 1.65;
+}
+
+/* ── HOVER: DAY ENTRIES ── */
+.day-entry {
+  transition: transform 0.22s ease;
+}
+.day-entry:hover {
+  transform: translateX(4px);
+}
+.day-entry:hover .day-content {
+  border-left-width: 6px;
+}
+.day-content { transition: border-left-width 0.2s ease; }
+.day-entry.kumano-day:hover .day-content { background: #FAF0E2; }
+.day-entry.return-day:hover .day-content { background: #E2ECE9; }
+
+/* ── HOVER: SPOT ITEMS ── */
+.spot-item {
+  transition: padding-left 0.18s ease, border-bottom-color 0.18s ease;
+  cursor: default;
+}
+.spot-item:hover {
+  padding-left: 0.35rem;
+  border-bottom-color: var(--gold);
+}
+
+/* ── HOVER: POSTCARDS ── */
+.postcard {
+  transition: transform 0.3s cubic-bezier(.175,.885,.32,1.275), box-shadow 0.3s ease;
+  cursor: default;
+}
+.postcard:hover {
+  transform: translateY(-7px) rotate(-0.7deg);
+  box-shadow: 8px 16px 0 var(--cream3), 9px 17px 0 rgba(0,0,0,0.05);
+}
+.postmark {
+  transition: transform 0.35s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.postcard:hover .postmark {
+  transform: rotate(18deg) scale(1.12);
+  color: rgba(42,107,107,0.65);
+  border-color: rgba(42,107,107,0.4);
+}
+
+/* ── HOVER: SANZAN CARDS ── */
+.sanzan-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: default;
+}
+.sanzan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(30,18,8,0.09);
+}
+
+/* ── HOVER: CLASSIFIEDS ── */
+.class-col { transition: background 0.2s ease; }
+.class-col:hover { background: rgba(245,237,214,0.55); }
+.class-list li {
+  transition: padding-left 0.15s ease;
+  cursor: default;
+}
+.class-list li:hover { padding-left: 1.3rem; color: var(--ink); }
+
+/* ── HOVER: TRANSFER CARDS ── */
+.transfer-route-card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  cursor: default;
+}
+.transfer-route-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 4px 8px 0 var(--cream3), 5px 9px 0 rgba(0,0,0,0.04);
+}
+.transfer-route-head {
+  position: relative;
+  overflow: hidden;
+}
+.transfer-route-head::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+.transfer-route-card:hover .transfer-route-head::after { width: 100%; }
+
+/* ── HOVER: TRANSFER MINI CARDS ── */
+.transfer-mini-card {
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  cursor: default;
+}
+.transfer-mini-card:hover {
+  background: rgba(184,137,42,0.1);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+/* ── HOVER: K-TIPS ── */
+.k-tip {
+  transition: background 0.18s ease, transform 0.15s ease;
+  cursor: default;
+}
+.k-tip:hover {
+  background: rgba(0,0,0,0.22);
+  transform: translateX(4px);
+}
+
+/* ── HOVER: TABLES ── */
+.photo-table tbody tr { transition: background 0.15s ease; }
+.photo-table tbody tr:hover td { background: rgba(184,76,42,0.05) !important; }
+.phrase-table tbody tr { transition: background 0.15s ease; }
+.phrase-table tbody tr:hover td { background: rgba(139,53,24,0.07) !important; }
+
+/* ── SECTION TITLE HOVER UNDERLINE ── */
+.section-title h2 { display: inline-block; }
+.section-title::before { transition: background 0.3s ease; }
+
+/* ── COVER ROUTE CITY HOVER ── */
+.cover-route-city {
+  transition: background 0.2s ease, color 0.2s ease;
+  cursor: default;
+}
+.cover-route-city:hover {
+  background: rgba(184,137,42,0.15);
+  color: var(--cream);
+}
+
+/* ── CORNER ORNAMENT HOVER (cover) ── */
+.cover:hover .corner { opacity: 0.9; transition: opacity 0.4s ease; }
+
+/* ── LINK / TICKET ITEM ── */
+.ticket-item { cursor: default; transition: opacity 0.2s ease; }
+.ticket-item:hover { opacity: 0.85; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--cream3); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover { background: var(--brown); }
+
+/* ── SELECTION ── */
+::selection { background: var(--rust2); color: var(--cream); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .day-entry { grid-template-columns: 70px 1fr; }
+  .day-num-ja { font-size: 1.8rem; }
+  .day-content { padding: 1.2rem 1rem; }
+  .spots-cols { grid-template-columns: 1fr; gap: 0.6rem; }
+  .transfer-mini-grid { grid-template-columns: 1fr; }
+  .transfer-route-grid { grid-template-columns: 1fr; gap: 0.8rem; }
+  .kumano-feature { margin: 1rem -1rem -1.2rem; padding: 1.2rem 1rem; }
+  .classifieds-cols { grid-template-columns: 1fr; }
+  .class-col { border-right: none; border-bottom: 1px solid var(--ink); }
+  .class-col:last-child { border-bottom: none; }
+  .cover-border { inset: 12px; }
+  .corner-tl { top: 16px; left: 16px; }
+  .corner-tr { top: 16px; right: 16px; }
+  .corner-bl { bottom: 16px; left: 16px; }
+  .corner-br { bottom: 16px; right: 16px; }
+  .stamp-approved { bottom: 50px; right: 30px; }
+  .back-to-top { bottom: 1.2rem; right: 1rem; width: 40px; height: 40px; }
+  .keyinfo-grid { grid-template-columns: 1fr; }
+  .keyinfo-hotels { border-left: none; border-top: 2px solid var(--ink); }
+  .sushi-grid { grid-template-columns: 1fr; }
+  .sushi-card { grid-template-columns: 1fr; }
+  .sushi-meta { grid-template-columns: 1fr; }
+  .omakase-head { align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     COVER
+══════════════════════════════ -->
+<section class="cover">
+  <div class="cover-border"></div>
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <div class="stamp stamp-approved">
+    昭和<br>レトロ<br>旅行
+  </div>
+
+  <div class="cover-content">
+    <div class="cover-year">ANNO DOMINI · MMXXVI · 令和八年</div>
+
+    <div class="cover-ja-title">関西</div>
+
+    <div class="cover-divider">
+      <div class="cover-divider-line"></div>
+      <div class="cover-diamond"></div>
+      <div class="cover-diamond" style="width:5px;height:5px;opacity:0.5;"></div>
+      <div class="cover-diamond"></div>
+      <div class="cover-divider-line"></div>
+    </div>
+
+    <div class="cover-subtitle">Stone Steps, Salt Air & Shrine Gates</div>
+
+    <div class="cover-route">
+      <div class="cover-route-city">上海</div>
+      <div class="cover-route-arrow">✦</div>
+      <div class="cover-route-city">神戸</div>
+      <div class="cover-route-arrow">✦</div>
+      <div class="cover-route-city">大阪</div>
+      <div class="cover-route-arrow">✦</div>
+      <div class="cover-route-city">紀伊勝浦</div>
+      <div class="cover-route-arrow">✦</div>
+      <div class="cover-route-city">熊野古道</div>
+    </div>
+
+    <div class="cover-dates">MAY 2 — MAY 8, 2026 · 七日間の旅</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     TICKET OVERVIEW
+══════════════════════════════ -->
+<div class="main">
+  <div class="section-title">
+    <h2>旅行概要</h2>
+    <div class="sub">ITINERARY OVERVIEW · 行程一覧</div>
+  </div>
+
+  <div class="ticket-strip">
+    <div class="ticket-inner">
+      <div class="ticket-item">
+        <div class="ticket-label">Departure</div>
+        <div class="ticket-value">2026年<br>五月二日</div>
+      </div>
+      <div class="ticket-item">
+        <div class="ticket-label">Return</div>
+        <div class="ticket-value">2026年<br>五月八日</div>
+      </div>
+      <div class="ticket-item">
+        <div class="ticket-label">Duration</div>
+        <div class="ticket-value">七日間<br>六泊</div>
+      </div>
+      <div class="ticket-item">
+        <div class="ticket-label">Route</div>
+        <div class="ticket-value">上海 ↔ KIX<br>関西国際空港</div>
+      </div>
+      <div class="ticket-item">
+        <div class="ticket-label">Flights</div>
+        <div class="ticket-value">HO1505 / HO1338<br>吉祥航空</div>
+      </div>
+      <div class="ticket-item">
+        <div class="ticket-label">Highlight</div>
+        <div class="ticket-value">熊野古道<br>七キロ</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       KEY BOOKINGS
+  ══════════════════════════════ -->
+  <div class="section-title" style="padding-top:1rem;">
+    <h2>確認予約</h2>
+    <div class="sub">KEY BOOKINGS · 航班与住宿确认</div>
+  </div>
+
+  <div class="keyinfo-grid">
+    <!-- FLIGHTS -->
+    <div class="keyinfo-flight">
+      <div class="keyinfo-head">✈ 航班 · FLIGHTS</div>
+      <div class="flight-row">
+        <div class="flight-num">HO1505</div>
+        <div class="flight-detail">
+          <span class="flight-route">上海浦东 PVG → 大阪关西 KIX</span>
+          <strong>08:20</strong> 出发 → <strong>11:40</strong> 到达 · 吉祥航空<br>
+          2026年5月2日（周六）· 飞行约2小时20分
+        </div>
+      </div>
+      <div class="flight-row">
+        <div class="flight-num">HO1338</div>
+        <div class="flight-detail">
+          <span class="flight-route">大阪关西 KIX → 上海浦东 PVG</span>
+          <strong>22:25</strong> 出发 → <strong>23:40</strong> 到达 · 吉祥航空<br>
+          2026年5月8日（周五）· 飞行约2小时15分
+        </div>
+      </div>
+    </div>
+
+    <!-- HOTELS -->
+    <div class="keyinfo-hotels">
+      <div class="keyinfo-head">🏨 住宿 · HOTELS</div>
+      <div class="hotel-row">
+        <div class="hotel-dates">5/2–5/4<br>二泊</div>
+        <div>
+          <div class="hotel-info-name">ANA Crowne Plaza Kobe</div>
+          <div class="hotel-info-sub">ANAクラウンプラザホテル神戸 · 神户全日空皇冠假日酒店</div>
+        </div>
+      </div>
+      <div class="hotel-row">
+        <div class="hotel-dates">5/4–5/5<br>一泊</div>
+        <div>
+          <div class="hotel-info-name">Hotel Hankyu Respire Osaka</div>
+          <div class="hotel-info-sub">ホテル阪急レスパイア大阪 · 阪急大阪龙仕柏酒店</div>
+        </div>
+      </div>
+      <div class="hotel-row">
+        <div class="hotel-dates">5/5–5/7<br>二泊</div>
+        <div>
+          <div class="hotel-info-name">Hotel Urashima</div>
+          <div class="hotel-info-sub">ホテル浦島 · 浦岛酒店</div>
+        </div>
+      </div>
+      <div class="hotel-row">
+        <div class="hotel-dates">5/7–5/8<br>一泊</div>
+        <div>
+          <div class="hotel-info-name">Hotel Hankyu GRAN RESPIRE OSAKA</div>
+          <div class="hotel-info-sub">ホテル阪急グランレスパイア大阪 · 阪急大阪格兰龙仕柏酒店</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       WEATHER
+  ══════════════════════════════ -->
+  <div class="section-title" style="padding-top:0;">
+    <h2>天気速報</h2>
+    <div class="sub">WEATHER & OUTFIT · 每日天气与穿衣建议</div>
+  </div>
+
+  <div class="weather-grid">
+    <div class="weather-card cloud">
+      <div class="weather-date">5/2 SAT · DAY 01</div>
+      <div class="weather-place">神户 · 抵达日</div>
+      <div class="weather-main">
+        <span class="weather-icon">☁</span>
+        <span class="weather-temp">20 / 14°C</span>
+        <span class="weather-cond">多云，少雨</span>
+      </div>
+      <div class="weather-body">
+        <strong>穿衣：</strong>长袖T恤 + 薄外套即可。机场到神户途中风不小，随身包里放一件防风层。<br>
+        <strong>提醒：</strong>到达后可正常安排晚餐和散步。
+      </div>
+    </div>
+
+    <div class="weather-card rain">
+      <div class="weather-date">5/3 SUN · DAY 02</div>
+      <div class="weather-place">神户 · 奥莱/港湾</div>
+      <div class="weather-main">
+        <span class="weather-icon">🌦</span>
+        <span class="weather-temp">20 / 17°C</span>
+        <span class="weather-cond">小雨可能</span>
+      </div>
+      <div class="weather-body">
+        <strong>穿衣：</strong>薄外套 + 快干裤，温泉日不建议穿难干牛仔裤。<br>
+        <strong>提醒：</strong>带折叠伞；北野坡路多，鞋底要防滑。
+      </div>
+    </div>
+
+    <div class="weather-card rain">
+      <div class="weather-date">5/4 MON · DAY 03</div>
+      <div class="weather-place">神户 → 大阪</div>
+      <div class="weather-main">
+        <span class="weather-icon">☔</span>
+        <span class="weather-temp">19–21 / 14°C</span>
+        <span class="weather-cond">雨，风偏大</span>
+      </div>
+      <div class="weather-body">
+        <strong>穿衣：</strong>防泼水外套 + 折叠伞；行李日尽量穿防滑鞋。<br>
+        <strong>提醒：</strong>中之岛和梅田室内行程优先，户外散步视雨势压缩。
+      </div>
+    </div>
+
+    <div class="weather-card cloud">
+      <div class="weather-date">5/5 TUE · DAY 04</div>
+      <div class="weather-place">大阪 → 纪伊胜浦</div>
+      <div class="weather-main">
+        <span class="weather-icon">⛅</span>
+        <span class="weather-temp">19–21 / 8–13°C</span>
+        <span class="weather-cond">多云转阴</span>
+      </div>
+      <div class="weather-body">
+        <strong>穿衣：</strong>列车日建议分层穿：T恤/衬衫 + 薄外套。<br>
+        <strong>提醒：</strong>纪伊胜浦早晚偏凉，晚上泡温泉后注意保暖。
+      </div>
+    </div>
+
+    <div class="weather-card hike">
+      <div class="weather-date">5/6 WED · DAY 05</div>
+      <div class="weather-place">那智 · 熊野古道徒步</div>
+      <div class="weather-main">
+        <span class="weather-icon">🥾</span>
+        <span class="weather-temp">20 / 11°C</span>
+        <span class="weather-cond">阴，山区需备雨</span>
+      </div>
+      <div class="weather-body">
+        <strong>穿衣：</strong>速干内层 + 轻薄防风/防水外套；不要穿厚重棉质衣物。<br>
+        <strong>提醒：</strong>石板路潮湿会滑，雨具、备用袜、1.5L水必带。
+      </div>
+    </div>
+
+    <div class="weather-card cloud">
+      <div class="weather-date">5/7 THU · DAY 06</div>
+      <div class="weather-place">胜浦 → 大阪</div>
+      <div class="weather-main">
+        <span class="weather-icon">☁</span>
+        <span class="weather-temp">22–23 / 15–16°C</span>
+        <span class="weather-cond">阴到多云</span>
+      </div>
+      <div class="weather-body">
+        <strong>穿衣：</strong>轻便长袖 + 薄外套；回大阪后体感更暖。<br>
+        <strong>提醒：</strong>适合安排梅田夜景和室内购物，行李移动注意预留时间。
+      </div>
+    </div>
+
+    <div class="weather-card cloud">
+      <div class="weather-date">5/8 FRI · DAY 07</div>
+      <div class="weather-place">大阪 · 返程日</div>
+      <div class="weather-main">
+        <span class="weather-icon">☁</span>
+        <span class="weather-temp">22 / 17°C</span>
+        <span class="weather-cond">阴，风稍大</span>
+      </div>
+      <div class="weather-body">
+        <strong>穿衣：</strong>短袖/长袖 + 轻外套，方便机场冷热切换。<br>
+        <strong>提醒：</strong>晚班机可白天轻松购物，但雨伞仍放随身包。
+      </div>
+    </div>
+  </div>
+
+  <div class="weather-note">
+    <strong>天气执行口径：</strong>
+    5/4 是本行程降雨和风力最明显的一天；5/6 熊野古道徒步日主预报偏阴无雨，但山区天气变化快，按“可能小雨 + 石板湿滑”准备。以上为出发前预报，建议每天早上再看一次当地实时雨云雷达。
+  </div>
+
+  <!-- ══════════════════════════════
+       DAY-BY-DAY
+  ══════════════════════════════ -->
+  <div class="section-title" style="padding-top:1rem;">
+    <h2>日程詳細</h2>
+    <div class="sub">DAY BY DAY SCHEDULE · 毎日の旅程</div>
+  </div>
+
+  <div class="days-grid">
+
+    <!-- DAY 1 -->
+    <div class="day-entry">
+      <div class="day-num-col">
+        <div class="day-num-ja">一</div>
+        <div class="day-num-label">Day 01</div>
+        <div class="day-num-date">五月二日</div>
+      </div>
+      <div class="day-content">
+        <div class="day-headline">✈ 上海出発 → 神戸へ — 入住・須磨海浜公園・軽い夕食</div>
+        <div class="transport-line">
+          ✈ <strong>上海浦东/虹桥</strong>
+          <span class="t-arrow">→</span>
+          <strong>関西国際空港 KIX</strong>
+          <span class="t-arrow">·</span>
+          HO1505（计划 08:20 → 11:40）
+          <span class="t-arrow">→</span>
+          🚌 利木津バス 75分
+          <span class="t-arrow">→</span>
+          <strong>三宮駅</strong>
+        </div>
+        <div class="spots-cols">
+          <div class="spot-item">
+            <div class="spot-name">🏨 神户入住</div>
+            <div class="spot-desc">已预订：ANAクラウンプラザホテル神戸 / 神户全日空皇冠假日酒店 / ANA Crowne Plaza Kobe（新神户站直连，拖行李更省力）</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🏙 神户轻散策</div>
+            <div class="spot-desc">抵达日不排太满，优先入住后去须磨海滨公园看海散步；若到店太晚，则改三宫/元町轻松走走</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🌊 須磨海浜公園</div>
+            <div class="spot-desc">从新神户/三宫出发约35–50分钟，适合15:30–18:00轻量散步；当天不建议再安排正式 Omakase</div>
+          </div>
+        </div>
+
+        <div class="omakase-board day1-omakase">
+          <div class="omakase-head">
+            <div class="omakase-title">神戸 Omakase 候选</div>
+            <div class="omakase-sub">Tabelog · 位置 / 评分 / 预算 / 预约建议</div>
+          </div>
+
+          <div class="sushi-grid">
+            <div class="sushi-card recommend">
+              <div class="sushi-card-top">
+                <div>
+                  <div class="sushi-name">Sushi Shunpei</div>
+                  <div class="sushi-area">元町 · JR/阪神元町站步行约5分</div>
+                </div>
+                <div class="sushi-score">3.62</div>
+              </div>
+              <div class="sushi-meta">
+                <span>晚餐 ¥10k–15k</span>
+                <span>午餐 ¥5k–6k</span>
+                <span>距元町约142m</span>
+                <span>在线预约可</span>
+              </div>
+              <div class="sushi-advice">推荐优先级高：位置顺路、价格相对友好，抵达日如果不想太正式也比较好安排。</div>
+              <div class="sushi-action">
+                <div class="sushi-tag">平衡首选</div>
+                <a class="sushi-link" href="https://tabelog.com/cn/hyogo/A2801/A280102/28050521/" target="_blank" rel="noopener">Tabelog 查看 / 预约</a>
+              </div>
+            </div>
+
+            <div class="sushi-card">
+              <div class="sushi-card-top">
+                <div>
+                  <div class="sushi-name">鮨肇</div>
+                  <div class="sushi-area">元町 / 三宫之间 · 元町站步行约8分</div>
+                </div>
+                <div class="sushi-score">3.57</div>
+              </div>
+              <div class="sushi-meta">
+                <span>晚餐 ¥10k–15k</span>
+                <span>套餐 ¥11k起</span>
+                <span>距元町约431m</span>
+                <span>周三休</span>
+              </div>
+              <div class="sushi-advice">适合想要江户前寿司和包间氛围的人；若同行想坐得更舒服，可重点看这家。</div>
+              <div class="sushi-action">
+                <div class="sushi-tag">氛围稳妥</div>
+                <a class="sushi-link" href="https://tabelog.com/tw/hyogo/A2801/A280101/28068416/" target="_blank" rel="noopener">Tabelog 查看 / 预约</a>
+              </div>
+            </div>
+
+            <div class="sushi-card recommend">
+              <div class="sushi-card-top">
+                <div>
+                  <div class="sushi-name">Sushi Takahama</div>
+                  <div class="sushi-area">三宫 · 各线三宫站步行约5分</div>
+                </div>
+                <div class="sushi-score">3.64</div>
+              </div>
+              <div class="sushi-meta">
+                <span>晚餐 ¥20k–30k</span>
+                <span>午餐 ¥15k–20k</span>
+                <span>距三宫约284m</span>
+                <span>不定休</span>
+              </div>
+              <div class="sushi-advice">评分最高、预算也最高；如果想把神户首晚做成正式体验，这家可以作为升级选择。</div>
+              <div class="sushi-action">
+                <div class="sushi-tag">高级体验</div>
+                <a class="sushi-link" href="https://tabelog.com/cn/hyogo/A2801/A280101/28063324/" target="_blank" rel="noopener">Tabelog 查看 / 预约</a>
+              </div>
+            </div>
+
+            <div class="sushi-card">
+              <div class="sushi-card-top">
+                <div>
+                  <div class="sushi-name">Sushi Mizuki</div>
+                  <div class="sushi-area">三之宫 · 地铁三宫站步行约1分</div>
+                </div>
+                <div class="sushi-score">3.58</div>
+              </div>
+              <div class="sushi-meta">
+                <span>晚餐 ¥10k–15k</span>
+                <span>午餐 ¥6k–8k</span>
+                <span>距三之宫约196m</span>
+                <span>周一休</span>
+              </div>
+              <div class="sushi-advice">交通最方便之一，离三宫很近；如果抵达后不想走太远，这家执行难度低。</div>
+              <div class="sushi-action">
+                <div class="sushi-tag">交通最省心</div>
+                <a class="sushi-link" href="https://tabelog.com/cn/hyogo/A2801/A280101/28060446/" target="_blank" rel="noopener">Tabelog 查看 / 预约</a>
+              </div>
+            </div>
+
+            <div class="sushi-card">
+              <div class="sushi-card-top">
+                <div>
+                  <div class="sushi-name">Sushi Okabayashi</div>
+                  <div class="sushi-area">三宫 · 三宫站步行约5分</div>
+                </div>
+                <div class="sushi-score">3.63</div>
+              </div>
+              <div class="sushi-meta">
+                <span>晚餐 ¥15k–20k</span>
+                <span>老铺风格</span>
+                <span>距三宫约82m</span>
+                <span>周日/节假日休</span>
+              </div>
+              <div class="sushi-advice">1981年创店，适合想吃更传统、稳重的神户寿司；注意周日和节假日休。</div>
+              <div class="sushi-action">
+                <div class="sushi-tag">传统老铺</div>
+                <a class="sushi-link" href="https://tabelog.com/cn/hyogo/A2801/A280101/28000354/" target="_blank" rel="noopener">Tabelog 查看 / 预约</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="omakase-note">
+            预约建议：5/2 为抵达日，优先选择三宫/元町步行或短程打车可达的店；若不想太赶，Sushi Shunpei / Sushi Mizuki 执行最稳，Sushi Takahama 更适合作为预算充足的正式晚餐。
+          </div>
+        </div>
+
+        <div class="transfer-mini-grid">
+          <div class="transfer-mini-card">
+            <div class="transfer-mini-title">A. 利木津巴士（推荐）</div>
+            <div class="transfer-mini-desc">KIX→三宫，约65–75分钟；再到新神户。拖行李最省心，换乘最少。</div>
+          </div>
+          <div class="transfer-mini-card">
+            <div class="transfer-mini-title">B. Bay Shuttle（体验）</div>
+            <div class="transfer-mini-desc">KIX接驳巴士→高速船（船程约30分钟）→神户机场。海景体验好，但换乘略多。</div>
+          </div>
+          <div class="transfer-mini-card">
+            <div class="transfer-mini-title">C. JR电车（备选）</div>
+            <div class="transfer-mini-desc">关空快速/特急→大阪→JR神户线→三宫。班次多，遇巴士排队时更稳。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="day-entry">
+      <div class="day-num-col">
+        <div class="day-num-ja">二</div>
+        <div class="day-num-label">Day 02</div>
+        <div class="day-num-date">五月三日</div>
+      </div>
+      <div class="day-content">
+        <div class="day-headline">🛍 神戸遊び — 奥莱・港湾・夜景</div>
+        <div class="transport-line">
+          🚇 神戸市営地下鉄 / JR
+          <span class="t-arrow">+</span>
+          🚌 奥莱接驳・三田方向
+        </div>
+        <div class="spots-cols">
+          <div class="spot-item">
+            <div class="spot-name">🛍 神户三田 Premium Outlets</div>
+            <div class="spot-desc">建议放在5/3而不是5/2：抵达日去会赶，5/3上午出发可完整逛半天到一天，午后或傍晚回市区</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🏘 北野異人館 / 旧居留地</div>
+            <div class="spot-desc">若不想奥莱待太久，可回神户后补北野异人馆或旧居留地街拍，和酒店动线顺路</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">⚓️ 神戸港・美利堅公園</div>
+            <div class="spot-desc">神户地标，神户海洋博物馆、神户塔，傍晚夜景绝美</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🌃 摩耶山 / Harborland 夜景</div>
+            <div class="spot-desc">体力足可去摩耶山看神户夜景；想轻松则选 Harborland 海边散步，返程更简单</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🍱 当日餐食建议</div>
+            <div class="spot-desc">早餐在酒店或新神户站解决；奥莱午餐可简单处理，晚餐回三宫/元町吃寿司、割烹、洋食或居酒屋</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🛏 住宿安排</div>
+            <div class="spot-desc">建议继续连住神户（第2晚不换酒店），当天只带随身包出行，温泉后直接回三宫休息</div>
+          </div>
+        </div>
+
+        <div class="omakase-board">
+          <div class="omakase-head">
+            <div class="omakase-title">5/3 神戸 Omakase 候选</div>
+            <div class="omakase-sub">Tabelog · 位置 / 评分 / 预算 / 预约建议</div>
+          </div>
+
+          <div class="sushi-grid">
+            <div class="sushi-card recommend">
+              <div class="sushi-card-top">
+                <div>
+                  <div class="sushi-name">Sushi Shunpei</div>
+                  <div class="sushi-area">元町 · JR/阪神元町站步行约5分</div>
+                </div>
+                <div class="sushi-score">3.62</div>
+              </div>
+              <div class="sushi-meta">
+                <span>晚餐 ¥10k–15k</span>
+                <span>午餐 ¥5k–6k</span>
+                <span>距元町约142m</span>
+                <span>在线预约可</span>
+              </div>
+              <div class="sushi-advice">推荐优先级高：位置顺路、价格相对友好，5/3 奥莱回市区后安排更从容。</div>
+              <div class="sushi-action">
+                <div class="sushi-tag">平衡首选</div>
+                <a class="sushi-link" href="https://tabelog.com/cn/hyogo/A2801/A280102/28050521/" target="_blank" rel="noopener">Tabelog 查看 / 预约</a>
+              </div>
+            </div>
+
+            <div class="sushi-card">
+              <div class="sushi-card-top">
+                <div>
+                  <div class="sushi-name">鮨肇</div>
+                  <div class="sushi-area">元町 / 三宫之间 · 元町站步行约8分</div>
+                </div>
+                <div class="sushi-score">3.57</div>
+              </div>
+              <div class="sushi-meta">
+                <span>晚餐 ¥10k–15k</span>
+                <span>套餐 ¥11k起</span>
+                <span>距元町约431m</span>
+                <span>周三休</span>
+              </div>
+              <div class="sushi-advice">适合想要江户前寿司和包间氛围的人；5/3 不赶飞机，体验感比抵达日更稳。</div>
+              <div class="sushi-action">
+                <div class="sushi-tag">氛围稳妥</div>
+                <a class="sushi-link" href="https://tabelog.com/tw/hyogo/A2801/A280101/28068416/" target="_blank" rel="noopener">Tabelog 查看 / 预约</a>
+              </div>
+            </div>
+
+            <div class="sushi-card recommend">
+              <div class="sushi-card-top">
+                <div>
+                  <div class="sushi-name">Sushi Takahama</div>
+                  <div class="sushi-area">三宫 · 各线三宫站步行约5分</div>
+                </div>
+                <div class="sushi-score">3.64</div>
+              </div>
+              <div class="sushi-meta">
+                <span>晚餐 ¥20k–30k</span>
+                <span>午餐 ¥15k–20k</span>
+                <span>距三宫约284m</span>
+                <span>不定休</span>
+              </div>
+              <div class="sushi-advice">评分最高、预算也最高；如果想把 5/3 晚餐做成正式体验，这家可以作为升级选择。</div>
+              <div class="sushi-action">
+                <div class="sushi-tag">高级体验</div>
+                <a class="sushi-link" href="https://tabelog.com/cn/hyogo/A2801/A280101/28063324/" target="_blank" rel="noopener">Tabelog 查看 / 预约</a>
+              </div>
+            </div>
+
+            <div class="sushi-card">
+              <div class="sushi-card-top">
+                <div>
+                  <div class="sushi-name">Sushi Mizuki</div>
+                  <div class="sushi-area">三之宫 · 地铁三宫站步行约1分</div>
+                </div>
+                <div class="sushi-score">3.58</div>
+              </div>
+              <div class="sushi-meta">
+                <span>晚餐 ¥10k–15k</span>
+                <span>午餐 ¥6k–8k</span>
+                <span>距三之宫约196m</span>
+                <span>周一休</span>
+              </div>
+              <div class="sushi-advice">交通最方便之一，离三宫很近；奥莱回来如果体力一般，这家执行难度最低。</div>
+              <div class="sushi-action">
+                <div class="sushi-tag">交通最省心</div>
+                <a class="sushi-link" href="https://tabelog.com/cn/hyogo/A2801/A280101/28060446/" target="_blank" rel="noopener">Tabelog 查看 / 预约</a>
+              </div>
+            </div>
+
+            <div class="sushi-card">
+              <div class="sushi-card-top">
+                <div>
+                  <div class="sushi-name">Sushi Okabayashi</div>
+                  <div class="sushi-area">三宫 · 三宫站步行约5分</div>
+                </div>
+                <div class="sushi-score">3.63</div>
+              </div>
+              <div class="sushi-meta">
+                <span>晚餐 ¥15k–20k</span>
+                <span>老铺风格</span>
+                <span>距三宫约82m</span>
+                <span>周日/节假日休</span>
+              </div>
+              <div class="sushi-advice">1981年创店，适合想吃更传统、稳重的神户寿司；注意周日和节假日休。</div>
+              <div class="sushi-action">
+                <div class="sushi-tag">传统老铺</div>
+                <a class="sushi-link" href="https://tabelog.com/cn/hyogo/A2801/A280101/28000354/" target="_blank" rel="noopener">Tabelog 查看 / 预约</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="omakase-note">
+            预约建议：把 Omakase 放在 5/3 更稳。白天去 Outlets，傍晚回三宫/元町，晚餐优先选三宫/元町步行或短程打车可达的店；Sushi Shunpei / Sushi Mizuki 执行最轻松。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="day-entry">
+      <div class="day-num-col">
+        <div class="day-num-ja">三</div>
+        <div class="day-num-label">Day 03</div>
+        <div class="day-num-date">五月四日</div>
+      </div>
+      <div class="day-content">
+        <div class="day-headline">🏙 神戸 → 大阪 — 中之島・梅田・雨天散策</div>
+        <div class="transport-line">
+          🚆 <strong>JR神戸線</strong>
+          <span class="t-arrow">→</span>
+          三宮駅 / 新神戸駅
+          <span class="t-arrow">→</span>
+          大阪駅（约30–50分）
+          <span class="t-arrow">·</span>
+          梅田步行入店
+        </div>
+        <div class="spots-cols">
+          <div class="spot-item">
+            <div class="spot-name">🏛 中之島美術館 / 国立国際美術館</div>
+            <div class="spot-desc">5/4 预报有雨，优先安排室内美术馆与中之岛建筑散步，整体节奏更从容</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">☕ 中之島・北浜咖啡</div>
+            <div class="spot-desc">雨天适合走中之岛公会堂、北浜河岸咖啡一带，节奏轻，拍照也稳定</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🏯 大阪城公园（雨停备选）</div>
+            <div class="spot-desc">若下午雨停，可改去大阪城公园短线散步；雨大则保留为车窗/远观，不强行户外</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🌆 梅田・Grand Green Osaka</div>
+            <div class="spot-desc">酒店在梅田，晚间可逛 Grand Green Osaka、LUCUA、大丸梅田，减少雨天跨区移动</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🏨 大阪住宿</div>
+            <div class="spot-desc">已预订：ホテル阪急レスパイア大阪 / 阪急大阪龙仕柏酒店 / Hotel Hankyu Respire Osaka（步行可达大阪站，次日乘くろしお方便）</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🍽 晚餐建议</div>
+            <div class="spot-desc">晚餐建议放在梅田：寿司、烧鸟、串炸或阪急三番街/Grand Front 一带，雨天少跨区更舒服</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 4 -->
+    <div class="day-entry">
+      <div class="day-num-col">
+        <div class="day-num-ja">四</div>
+        <div class="day-num-label">Day 04</div>
+        <div class="day-num-date">五月五日</div>
+      </div>
+      <div class="day-content">
+        <div class="day-headline">🚄 大阪 → 那智勝浦 — 温泉・钓鱼・海边慢日</div>
+        <div class="transport-line">
+          🚄 <strong>特急 くろしお号</strong>
+          <span class="t-arrow">·</span>
+          大阪駅 → 紀伊勝浦駅
+          <span class="t-arrow">·</span>
+          所要约3小时30分〜3小时50分
+          <span class="t-arrow">·</span>
+          🎫 指定席建议提前预约
+        </div>
+        <div class="spots-cols">
+          <div class="spot-item">
+            <div class="spot-name">🚂 くろしお号</div>
+            <div class="spot-desc">沿紀勢本線行驶，途经熊野滩，可欣赏太平洋海岸风光。建议选靠海侧座位（奇数排）</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🎣 纪伊胜浦钓鱼</div>
+            <div class="spot-desc">抵达后以轻松钓鱼/海边散步为主，提前确认钓具租借、码头规则与天气风浪；不建议安排过满</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">♨️ 温泉旅館</div>
+            <div class="spot-desc">入住 Hotel Urashima 后把重点放在泡温泉，优先确认忘归洞、玄武洞等温泉开放时段</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🌊 酒店内慢体验</div>
+            <div class="spot-desc">浦岛酒店面积大且动线特殊，留时间搭接驳船、熟悉馆内路线、泡汤和看海，不赶景点</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🏨 勝浦住宿推荐</div>
+            <div class="spot-desc">已预订：ホテル浦島 / 浦岛酒店 / Hotel Urashima（建议确认忘归洞温泉开放时段与接驳船班次）</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🍣 晚餐与补给</div>
+            <div class="spot-desc">晚餐以酒店餐食/胜浦海鲜为主；同时补充次日徒步水、能量棒、盐分补给和早餐前小食</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 5 KUMANO -->
+    <div class="day-entry kumano-day">
+      <div class="day-num-col">
+        <div class="day-num-ja">五</div>
+        <div class="day-num-label">Day 05</div>
+        <div class="day-num-date">五月六日</div>
+      </div>
+      <div class="day-content">
+        <div class="day-headline">🐟 金枪鱼拍卖 → 熊野古道 — 大門坂・那智大社・那智大滝</div>
+        <div class="transport-line">
+          🚌 熊野交通バス
+          <span class="t-arrow">·</span>
+          紀伊勝浦駅 → 大門坂バス停（约15分）
+          <span class="t-arrow">·</span>
+          帰路可从那智山/那智の滝直返紀伊勝浦駅
+        </div>
+        <div class="spots-cols">
+          <div class="spot-item">
+            <div class="spot-name">🐟 那智勝浦漁港 金枪鱼拍卖</div>
+            <div class="spot-desc">清晨先看胜浦渔港金枪鱼拍卖，建议提前确认开放日期、参观窗口和拍摄规则；结束后再回酒店/车站衔接大门坂</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🌲 大門坂</div>
+            <div class="spot-desc">熊野古道中辺路保存最完好路段，两侧杉树参天树龄逾800年，石板路气氛肃穆</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">⛩️ 熊野那智大社</div>
+            <div class="spot-desc">世界遗产，供奉那智滝神，朱红色殿宇与深绿山林相映成趣</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">💧 那智大滝</div>
+            <div class="spot-desc">日本第一落差瀑布（133m），被视为神体，气势磅礴，5月水量充沛</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🍱 徒步后午餐</div>
+            <div class="spot-desc">推荐めはり寿司（高菜包饭团）+乌冬。若想轻装徒步，前一晚在站前便利店买饭团、盐分补给和运动饮料</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🍳 徒步日三餐</div>
+            <div class="spot-desc">清晨拍卖前先简单垫肚子；午餐以めはり寿司、乌冬或便当为主；晚餐回温泉旅馆恢复体力</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🛏 当晚住宿</div>
+            <div class="spot-desc">建议继续住同一家胜浦温泉旅馆（第2晚），减少搬运行李；如次日早班车返大阪可优先选近纪伊胜浦站酒店</div>
+          </div>
+        </div>
+
+        <!-- Kumano feature box -->
+        <div class="kumano-feature">
+          <div class="kumano-feature-title">
+            ◈ 熊野古道 徒步指南 · 大門坂ルート
+          </div>
+          <div class="kumano-route-row">
+            <div class="k-node">起点：大門坂入口</div>
+            <span class="k-arrow">→</span>
+            <div class="k-node">那智大社</div>
+            <span class="k-arrow">→</span>
+            <div class="k-node">那智大滝</div>
+            <span class="k-arrow">→</span>
+            <div class="k-node">全長 約7km</div>
+            <span class="k-arrow">→</span>
+            <div class="k-node">所要 3〜4時間</div>
+          </div>
+          <div class="kumano-tips-grid">
+            <div class="k-tip"><span class="k-tip-icon">👟</span> 穿防滑徒步鞋，石板路湿滑，禁穿拖鞋凉鞋</div>
+            <div class="k-tip"><span class="k-tip-icon">💧</span> 携带饮水1.5L以上，沿途补给点有限</div>
+            <div class="k-tip"><span class="k-tip-icon">⏰</span> 建议早上8点前出发，避开旅游团人群</div>
+            <div class="k-tip"><span class="k-tip-icon">🧴</span> 防晒、雨具（山区天气多变）、防虫喷雾</div>
+            <div class="k-tip"><span class="k-tip-icon">📱</span> 下载离线地图，山中信号可能较弱</div>
+            <div class="k-tip"><span class="k-tip-icon">🎫</span> 那智大社免费，那智大滝观瀑台300日元</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 6 -->
+    <div class="day-entry">
+      <div class="day-num-col">
+        <div class="day-num-ja">六</div>
+        <div class="day-num-label">Day 06</div>
+        <div class="day-num-date">五月七日</div>
+      </div>
+      <div class="day-content">
+        <div class="day-headline">🚄 那智勝浦 → 大阪 — 中午离开・梅田回程夜</div>
+        <div class="transport-line">
+          🚄 <strong>特急 くろしお号</strong>
+          <span class="t-arrow">·</span>
+          紀伊勝浦駅 → 大阪駅
+          <span class="t-arrow">·</span>
+          所要约3小时30分〜3小时50分
+        </div>
+        <div class="spots-cols">
+          <div class="spot-item">
+            <div class="spot-name">🧳 上午整理与退房</div>
+            <div class="spot-desc">上午不再塞景点，整理行李、退房、确认酒店接驳船/接驳车和纪伊胜浦站发车时间</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🚄 中午离开</div>
+            <div class="spot-desc">按中午前后特急くろしお返回大阪，抵达后直接入住 Hotel Hankyu GRAN RESPIRE OSAKA</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🌆 梅田夜景・大阪站城</div>
+            <div class="spot-desc">晚间以梅田周边为主：大阪站城、Grand Green Osaka、空中庭园展望台，少换乘更舒服</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🛍 最后采购</div>
+            <div class="spot-desc">药妆、伴手礼集中在梅田商圈完成：LUCUA、阪急/阪神百货、大丸梅田都在步行圈</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🏨 大阪最后一晚</div>
+            <div class="spot-desc">已预订：ホテル阪急グランレスパイア大阪 / 阪急大阪格兰龙仕柏酒店 / Hotel Hankyu GRAN RESPIRE OSAKA（建议提前确认到KIX的最早出发方案）</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🍽 晚餐建议</div>
+            <div class="spot-desc">晚餐建议梅田解决：烧鸟、寿司、和牛或百货餐厅层，避免从纪伊胜浦长途移动后再跨区</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAY 7 -->
+    <div class="day-entry return-day">
+      <div class="day-num-col">
+        <div class="day-num-ja">七</div>
+        <div class="day-num-label">Day 07</div>
+        <div class="day-num-date">五月八日</div>
+      </div>
+      <div class="day-content">
+        <div class="day-headline">✈ 大阪 → 上海 — 帰路</div>
+        <div class="transport-line">
+          🚆 <strong>JR関空快速</strong> 大阪駅→KIX 约65–75分
+          <span class="t-arrow">·</span>
+          または 南海ラピート（難波→KIX 38分）
+          <span class="t-arrow">·</span>
+          HO1338（计划 22:25 → 23:40）
+          <span class="t-arrow">·</span>
+          🛫 帰国
+        </div>
+        <div class="spots-cols">
+          <div class="spot-item">
+            <div class="spot-name">⏰ 时间安排</div>
+            <div class="spot-desc">晚班机 HO1338 22:25 起飞，建议19:25前后抵达KIX；白天可在梅田慢慢购物和吃饭</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🚆 交通选择</div>
+            <div class="spot-desc">南海拉皮特特急（难波出发，38分钟，¥1450），外观独特值得体验一次</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🛍 机场免税</div>
+            <div class="spot-desc">KIX免税店丰富，酒类、化妆品、零食，最后补货好时机</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🥐 返程餐食</div>
+            <div class="spot-desc">晚班机不用赶早，建议午餐/晚餐在梅田解决，去机场前买少量便当或点心即可</div>
+          </div>
+          <div class="spot-item">
+            <div class="spot-name">🛫 返程航班</div>
+            <div class="spot-desc">返程已更新：吉祥航空 HO1338（大阪→上海），计划 22:25 起飞 / 23:40 到达（时区不同，飞行约2小时15分）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /days-grid -->
+
+  <!-- ══════════════════════════════
+       ACCOMMODATION
+  ══════════════════════════════ -->
+  <div class="section-title">
+    <h2>宿泊案内</h2>
+    <div class="sub">ACCOMMODATION GUIDE · 住宿规划</div>
+  </div>
+
+  <div class="postcards">
+    <div class="postcard">
+      <div class="postcard-top"></div>
+      <div class="postcard-body">
+        <div class="postcard-city">神戸</div>
+        <div class="postcard-nights">5月2日—5月4日 · 二泊</div>
+        <div class="postcard-info">
+          <strong>已预订酒店：</strong><br>
+          日文：ANAクラウンプラザホテル神戸<br>
+          中文：神户全日空皇冠假日酒店<br>
+          English: ANA Crowne Plaza Kobe<br><br>
+          <strong>位置：</strong>新神户站直连，进出城和搬运行李效率高<br>
+          <strong>餐食：</strong>5/2 轻食/居酒屋，5/3 奥莱简餐 + Omakase/寿司候选
+        </div>
+        <div class="postmark">神戸<br>KOBE<br>兵庫県</div>
+      </div>
+    </div>
+
+    <div class="postcard">
+      <div class="postcard-top"></div>
+      <div class="postcard-body">
+        <div class="postcard-city">大阪（前）</div>
+        <div class="postcard-nights">5月4日—5月5日 · 一泊</div>
+        <div class="postcard-info">
+          <strong>已预订酒店：</strong><br>
+          日文：ホテル阪急レスパイア大阪<br>
+          中文：阪急大阪龙仕柏酒店<br>
+          English: Hotel Hankyu Respire Osaka<br><br>
+          <strong>位置：</strong>梅田商圈，大阪站步行圈内，转乘特急方便<br>
+          <strong>餐食：</strong>中之岛咖啡 + 梅田晚餐（寿司/烧鸟/串炸）
+        </div>
+        <div class="postmark">大阪<br>OSAKA<br>大阪府</div>
+      </div>
+    </div>
+
+    <div class="postcard">
+      <div class="postcard-top" style="background: repeating-linear-gradient(90deg, #4A6B2A 0,#4A6B2A 10px,#8C3518 10px,#8C3518 20px,#2A6B6B 20px,#2A6B6B 30px);"></div>
+      <div class="postcard-body">
+        <div class="postcard-city">紀伊勝浦</div>
+        <div class="postcard-nights">5月5日—5月7日 · 二泊</div>
+        <div class="postcard-info">
+          <strong>已预订酒店：</strong><br>
+          日文：ホテル浦島<br>
+          中文：浦岛酒店<br>
+          English: Hotel Urashima<br><br>
+          <strong>位置：</strong>胜浦温泉区，需留意酒店接驳船/接驳车时刻<br>
+          <strong>餐食：</strong>旅馆会席 + 金枪鱼料理，徒步日补给在站前采购
+        </div>
+        <div class="postmark">熊野<br>KUMANO<br>和歌山県</div>
+      </div>
+    </div>
+
+    <div class="postcard">
+      <div class="postcard-top"></div>
+      <div class="postcard-body">
+        <div class="postcard-city">大阪（後）</div>
+        <div class="postcard-nights">5月7日—5月8日 · 一泊</div>
+        <div class="postcard-info">
+          <strong>已预订酒店：</strong><br>
+          日文：ホテル阪急グランレスパイア大阪<br>
+          中文：阪急大阪格兰龙仕柏酒店<br>
+          English: Hotel Hankyu GRAN RESPIRE OSAKA<br><br>
+          <strong>位置：</strong>梅田区域，前往KIX可走大阪站JR路线<br>
+          <strong>餐食：</strong>梅田商圈午晚餐，返程前以轻食和伴手礼采购为主
+        </div>
+        <div class="postmark">大阪<br>OSAKA<br>大阪府</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title" style="padding-top:0;">
+    <h2>酒店与食宿速查</h2>
+    <div class="sub">HOTEL & MEAL CHEAT SHEET · 预订执行版</div>
+  </div>
+
+  <table class="photo-table" style="margin-bottom:3rem;">
+    <thead>
+      <tr>
+        <th>日期</th>
+        <th>住宿建议（优先顺序）</th>
+        <th>当日餐食建议</th>
+        <th>预订提醒</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>5/2–5/4 神户</td>
+        <td>ANAクラウンプラザホテル神戸<br>神户全日空皇冠假日酒店<br>ANA Crowne Plaza Kobe</td>
+        <td>5/2 轻食/居酒屋，5/3 奥莱简餐 + Omakase/寿司候选</td>
+        <td>已预订，确认早餐方案与入住时间；抵达日建议直接走新神户站动线</td>
+      </tr>
+      <tr>
+        <td>5/4–5/5 大阪（前）</td>
+        <td>ホテル阪急レスパイア大阪<br>阪急大阪龙仕柏酒店<br>Hotel Hankyu Respire Osaka</td>
+        <td>中之岛咖啡/美术馆，晚餐放在梅田商圈</td>
+        <td>已预订，次日从大阪站乘くろしお最顺路</td>
+      </tr>
+      <tr>
+        <td>5/5–5/7 纪伊胜浦</td>
+        <td>ホテル浦島<br>浦岛酒店<br>Hotel Urashima</td>
+        <td>5/5 温泉与钓鱼，5/6 金枪鱼拍卖 + 熊野古道；提前准备徒步补给</td>
+        <td>已预订，重点确认接驳船时刻、晚餐入场时间与温泉开放时段</td>
+      </tr>
+      <tr>
+        <td>5/7–5/8 大阪（后）</td>
+        <td>ホテル阪急グランレスパイア大阪<br>阪急大阪格兰龙仕柏酒店<br>Hotel Hankyu GRAN RESPIRE OSAKA</td>
+        <td>梅田商圈采购和用餐，晚班机前轻食为主</td>
+        <td>已预订，22:25 晚班机，建议19:25前后抵达KIX</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="background:var(--cream2); border-left:4px solid var(--rust2); padding:0.9rem 1rem; margin:0 0 3rem; font-size:0.76rem; color:var(--ink2); line-height:1.7;">
+    <strong style="color:var(--ink);">订房口径建议：</strong>
+    纪伊胜浦按“含早晚餐”比较总价，大阪/神户按“地铁步行5分钟内”比较效率。若你希望我继续补充，我可以下一步把每家酒店换成可直接点击的官网或预订链接版本。
+  </div>
+
+  <div class="section-title" style="padding-top:0;">
+    <h2>交通衔接详解</h2>
+    <div class="sub">TRANSFER PLAYBOOK · 按已订酒店执行</div>
+  </div>
+
+  <div class="transfer-route-grid">
+    <div class="transfer-route-card">
+      <div class="transfer-route-head">KIX → 神户酒店（三方案）</div>
+      <div class="transfer-route-body">
+        <div class="transfer-route-item">
+          <div class="transfer-route-item-title">A. 利木津巴士（推荐）</div>
+          <div class="transfer-route-line">路线：KIX → 三宫 → 新神户（酒店）</div>
+          <div class="transfer-route-line">时间/费用：约75–95分钟；约¥2,400（巴士+地铁）</div>
+          <div class="transfer-route-line">特点：最省心，拖行李友好</div>
+        </div>
+        <div class="transfer-route-item">
+          <div class="transfer-route-item-title">B. Bay Shuttle 高速船（体验）</div>
+          <div class="transfer-route-line">路线：KIX接驳巴士 → 高速船 → 神户机场 → 新神户</div>
+          <div class="transfer-route-line">时间/费用：船程约30分钟，全程约80–110分钟；约¥2,500左右</div>
+          <div class="transfer-route-line">特点：海景体验佳，换乘稍多</div>
+        </div>
+        <div class="transfer-route-item">
+          <div class="transfer-route-item-title">C. JR 电车（备选）</div>
+          <div class="transfer-route-line">路线：关空快速/特急 → 大阪 → JR神户线 → 三宫 → 新神户</div>
+          <div class="transfer-route-line">时间/费用：约100–120分钟；约¥1,700–2,200</div>
+          <div class="transfer-route-line">特点：班次多，遇巴士排队时最稳</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="transfer-route-card">
+      <div class="transfer-route-head">神户酒店 → 大阪1酒店</div>
+      <div class="transfer-route-body">
+        <div class="transfer-route-item">
+          <div class="transfer-route-line">推荐：新神户/三宫出发，转JR到大阪站，步行至 Hotel Hankyu Respire Osaka（梅田）</div>
+          <div class="transfer-route-line">时间/费用：约45–60分钟；约¥700–1,000</div>
+          <div class="transfer-route-line">兜底：赶时间可选新干线（新神户→新大阪）再转JR一站，约25–35分钟</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="transfer-route-card">
+      <div class="transfer-route-head">大阪1酒店 → 胜浦酒店</div>
+      <div class="transfer-route-body">
+        <div class="transfer-route-item">
+          <div class="transfer-route-line">推荐：大阪站乘特急くろしお到纪伊胜浦站，步行至观光栈桥后乘酒店接驳船到 Hotel Urashima</div>
+          <div class="transfer-route-line">时间/费用：列车约3小时30分–3小时50分；总计约¥7,000–9,000</div>
+          <div class="transfer-route-line">兜底：错过接驳船可先打车到乘船点或联系酒店接驳</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="transfer-route-card">
+      <div class="transfer-route-head">胜浦酒店 ↔ 大门坂徒步</div>
+      <div class="transfer-route-body">
+        <div class="transfer-route-item">
+          <div class="transfer-route-line">推荐：酒店接驳回站前后，乘熊野交通巴士到大门坂；返程可从那智山/那智瀑布乘巴士回纪伊胜浦</div>
+          <div class="transfer-route-line">时间/费用：去程约15分钟；回程约25–35分钟；巴士单程约¥500–800</div>
+          <div class="transfer-route-line">兜底：如遇班次间隔长，可在那智山一带用出租车短驳到车站</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="transfer-route-card">
+      <div class="transfer-route-head">胜浦酒店 → 大阪2酒店</div>
+      <div class="transfer-route-body">
+        <div class="transfer-route-item">
+          <div class="transfer-route-line">推荐：纪伊胜浦站乘特急くろしお到大阪站，步行至 Hotel Hankyu GRAN RESPIRE OSAKA</div>
+          <div class="transfer-route-line">时间/费用：约4小时（含进出站与步行）；约¥7,000–9,000</div>
+          <div class="transfer-route-line">兜底：建议前一晚确认席位；若满席可尝试拆分区间购票</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="transfer-route-card">
+      <div class="transfer-route-head">大阪2酒店 → KIX</div>
+      <div class="transfer-route-body">
+        <div class="transfer-route-item">
+          <div class="transfer-route-line">推荐：首选JR关空快速（大阪站直达）；次选地铁到难波后转南海ラピート</div>
+          <div class="transfer-route-line">时间/费用：JR约65–75分钟 / ¥1,210；ラピート总计约60分钟 / ¥1,700左右</div>
+          <div class="transfer-route-line">兜底：22:25 晚班机建议19:25前后到机场，梅田出发预留90分钟以上交通缓冲</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--ink2); color:var(--cream); padding:1rem 1.2rem; margin:0 0 3rem; border-left:4px solid var(--gold); font-size:0.76rem; line-height:1.7;">
+    <strong style="color:var(--gold);">交通执行提醒：</strong>
+    くろしお与熊野交通巴士均建议在出发前一天再次核对时刻；以上时间和费用为常见区间，节假日与班次不同会有浮动，请以JR西日本与熊野交通当天公告为准。航班时刻请以吉祥航空电子客票与值机页面为准。
+  </div>
+
+  <!-- ══════════════════════════════
+       KUMANO SANZAN
+  ══════════════════════════════ -->
+  <div class="section-title">
+    <h2>熊野三山</h2>
+    <div class="sub">KUMANO SANZAN · 三社の神話と信仰</div>
+  </div>
+
+  <div class="myth-box">
+    <div class="myth-box-title">◈ 走在这条路上，你踩的每一步都有一千年</div>
+    <p>熊野古道不只是一条登山步道。从<strong>平安时代</strong>起，这里就是日本人心中「死与再生」的圣地——人们相信，走完这条路，灵魂可以得到净化，带着新生重返人间。天皇、武士、农民，所有阶层的人都走过同一条石板路。<strong>後宇多天皇</strong>一生前往熊野朝圣 <strong>99次</strong>，几乎每年都去，甚至专程退位以便自由前往。你在5月走的大门坂，和一千年前的朝圣者，脚下是同一块石头。</p>
+  </div>
+
+  <div class="sanzan-grid">
+    <div class="sanzan-card hongu">
+      <div class="sanzan-num">一</div>
+      <div class="sanzan-title">熊野本宮大社</div>
+      <div class="sanzan-sub">HONGU TAISHA · 三山之首 · 结之宮</div>
+      <div class="sanzan-body">
+        供奉「<strong>家都美御子大神</strong>」，掌管<strong>死与再生、净化</strong>。所有朝圣路线的终点，象征完成净化、重获新生。<br><br>
+        原址在熊野川河滩（大斋原），1889年洪水后迁至现址。大斋原现存<strong>日本最大鸟居</strong>，高34m，傍晚逆光拍剪影效果极佳。<br><br>
+        神社随处可见<strong>八咫烏（三足神鸟）</strong>图案——传说神武天皇东征迷路时，熊野神明派遣此鸟引路。日本足球国家队队徽即用八咫烏。
+      </div>
+    </div>
+    <div class="sanzan-card hayatama">
+      <div class="sanzan-num">二</div>
+      <div class="sanzan-title">熊野速玉大社</div>
+      <div class="sanzan-sub">HAYATAMA TAISHA · 新宮 · 根之宮</div>
+      <div class="sanzan-body">
+        供奉「<strong>熊野速玉大神</strong>」，掌管<strong>现世利益、缘结</strong>。位于熊野川入海口，是三社中最接近大海的。<br><br>
+        神社内有一棵树龄超过<strong>1000年</strong>的「梛木」，被列为国家天然纪念物。古代朝圣者将梛木叶片夹在衣服里，相信可以辟邪保平安——这个习俗延续至今，可在神社购买<strong>梛木护身符</strong>。<br><br>
+        神社保存有日本最古老的神宝之一，包括平安时代的镜子和刀剑。
+      </div>
+    </div>
+    <div class="sanzan-card nachi">
+      <div class="sanzan-num">三</div>
+      <div class="sanzan-title">熊野那智大社</div>
+      <div class="sanzan-sub">NACHI TAISHA · 那智山 · 飛瀧宮</div>
+      <div class="sanzan-body">
+        供奉「<strong>夫须美大神</strong>」，掌管<strong>结缘、生育、农业</strong>。以那智瀑布为御神体，是三社中视觉最震撼的。<br><br>
+        那智大社供奉的神明正是「<strong>瀑布本身</strong>」——133米落差的那智大滝，古代人认为这道白色水柱就是神明降临人间的通道，称其为「<strong>飛瀧権現</strong>」。<br><br>
+        每年<strong>7月14日</strong>举行「那智火祭」——12名神职人员手持12支巨大火炬，在夜色中缓缓走向那智瀑布，被列为<strong>日本三大火祭</strong>之一。
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════
+       PHOTO TIPS & GOSHUIN
+  ══════════════════════════════ -->
+  <div class="section-title">
+    <h2>撮影攻略 · 御朱印</h2>
+    <div class="sub">PHOTOGRAPHY & GOSHUIN · 記念と記録</div>
+  </div>
+
+  <table class="photo-table">
+    <thead>
+      <tr>
+        <th>地点</th>
+        <th>最佳时机</th>
+        <th>拍摄要点</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>那智大滝 + 三重塔</td>
+        <td>上午 8–10 点</td>
+        <td>那智大社旁展望台，红塔与白色瀑布同框，早上光线从东侧照入，避开正午强光。5月水量充沛，瀑布气势最佳</td>
+      </tr>
+      <tr>
+        <td>大門坂 杉木林</td>
+        <td>清晨 7–9 点</td>
+        <td>晨雾从林间穿透，光线呈丁达尔效应，最为梦幻。树龄800年的杉木仰拍更显参天气势。湿润石板路反光效果好</td>
+      </tr>
+      <tr>
+        <td>那智大社 朱红殿宇</td>
+        <td>上午光线最佳</td>
+        <td>朱红建筑与深绿山林对比强烈，利用鸟居作前景构图。御神木（楠木）树围约8.5m，可作比例参照</td>
+      </tr>
+      <tr>
+        <td>勝浦漁港 金枪鱼拍卖</td>
+        <td>清晨 5–7 点</td>
+        <td>纪伊胜浦是日本重要金枪鱼产地，清晨拍卖现场很有张力。注意提前确认参观开放日、拍摄规则和动线，不要影响工作人员作业</td>
+      </tr>
+      <tr>
+        <td>北野異人館 風見鶏館</td>
+        <td>下午 2–4 点</td>
+        <td>红砖建筑西侧受光，搭配蓝天对比鲜明。馆顶铁制风向鸡是标志性元素，注意仰角构图</td>
+      </tr>
+      <tr>
+        <td>梅田空中庭园 / 大阪站城</td>
+        <td>日落后 30 分钟</td>
+        <td>若天气转好，可在空中庭园拍梅田夜景；若仍有雨，则在大阪站城和 Grand Green Osaka 一带拍城市灯光与玻璃反射</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="background:var(--ink2); color:var(--cream); padding:1.3rem 1.5rem; margin-bottom:4rem; border-left:4px solid var(--gold);">
+    <div style="font-family:'Noto Serif JP',serif; font-weight:900; font-size:0.9rem; letter-spacing:0.2em; color:var(--gold); margin-bottom:0.8rem;">◈ 御朱印 — 最值得带走的纪念品</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; font-size:0.78rem; line-height:1.7; color:rgba(245,237,214,0.85);">
+      <div>
+        <div style="color:var(--cream); font-weight:700; margin-bottom:0.3rem;">📕 御朱印帳</div>
+        购买专用御朱印帐约¥1,000–1,500，可在大阪难波或关西机场买到。也可在那智大社购买当地限定款
+      </div>
+      <div>
+        <div style="color:var(--cream); font-weight:700; margin-bottom:0.3rem;">⛩ 那智大社</div>
+        那智大社御朱印 ¥300，那智大滝（飛瀧神社）御朱印 ¥300，两处各盖一枚，是此行最有意义的纪念
+      </div>
+      <div>
+        <div style="color:var(--cream); font-weight:700; margin-bottom:0.3rem;">⏰ 受付时间</div>
+        通常 8:00–17:00，旺季可能排队。建议上午参拜完毕后在出口处盖章，避免与参拜人流冲突
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- ══════════════════════════════
+     JAPANESE PHRASEBOOK
+══════════════════════════════ -->
+<div class="classifieds" style="background:var(--cream2);">
+  <div class="classifieds-inner">
+    <div class="classifieds-header">
+      <span class="big">旅の日本語</span>
+      <div class="small">JAPANESE PHRASEBOOK · 実用会話速查</div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:1.5rem;">
+      <table class="phrase-table">
+        <thead>
+          <tr><th>场景</th><th>日语</th><th>罗马音</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>这个多少钱？</td><td>これはいくらですか？</td><td>Kore wa ikura desu ka?</td></tr>
+          <tr><td>请给我一份</td><td>ひとつください</td><td>Hitotsu kudasai</td></tr>
+          <tr><td>好吃！</td><td>おいしい！</td><td>Oishii!</td></tr>
+          <tr><td>厕所在哪里？</td><td>トイレはどこですか？</td><td>Toire wa doko desu ka?</td></tr>
+          <tr><td>我要退房</td><td>チェックアウトお願いします</td><td>Checkout onegaishimasu</td></tr>
+          <tr><td>可以刷卡吗？</td><td>カードで払えますか？</td><td>Kaado de haraemasu ka?</td></tr>
+        </tbody>
+      </table>
+      <table class="phrase-table">
+        <thead>
+          <tr><th>场景</th><th>日语</th><th>罗马音</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>XX站怎么走？</td><td>XX駅はどこですか？</td><td>XX-eki wa doko desu ka?</td></tr>
+          <tr><td>帮我拍照好吗？</td><td>写真を撮ってもらえますか？</td><td>Shashin wo totte moraemasu ka?</td></tr>
+          <tr><td>温泉几点开放？</td><td>お風呂は何時からですか？</td><td>Ofuro wa nanji kara desu ka?</td></tr>
+          <tr><td>御朱印可以吗？</td><td>御朱印をお願いします</td><td>Goshuin wo onegaishimasu</td></tr>
+          <tr><td>非常感谢</td><td>ありがとうございます</td><td>Arigatou gozaimasu</td></tr>
+          <tr><td>对不起/打扰了</td><td>すみません</td><td>Sumimasen</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     CLASSIFIEDS / PRACTICAL
+══════════════════════════════ -->
+<div class="classifieds">
+  <div class="classifieds-inner">
+    <div class="classifieds-header">
+      <span class="big">実用旅行情報</span>
+      <div class="small">PRACTICAL TRAVEL INFORMATION · 旅の準備</div>
+    </div>
+
+    <div class="classifieds-cols">
+      <div class="class-col">
+        <div class="class-col-title">🎫 交通票券</div>
+        <ul class="class-list">
+          <li><strong>JR West Pass（关西广域5日版）</strong> — 强烈推荐，覆盖大阪↔神户↔纪伊胜浦全程特急，约¥12,000，比单程购票划算</li>
+          <li><strong>ICOCA（IC卡）</strong> — KIX机场购买，用于地铁、公交、便利店，无需买票</li>
+          <li><strong>南海ラピート</strong> — 难波↔KIX，38分钟，¥1450，外观独特必体验</li>
+          <li><strong>熊野交通巴士</strong> — 纪伊胜浦↔大门坂，现金或IC卡均可</li>
+        </ul>
+      </div>
+
+      <div class="class-col">
+        <div class="class-col-title">💴 货币与支付</div>
+        <ul class="class-list">
+          <li><strong>现金为王</strong> — 日本大量使用现金，建议携带3~5万日元</li>
+          <li><strong>ATM取现</strong> — 7-Eleven、邮局ATM支持银联/Visa，手续费约¥200/次</li>
+          <li><strong>免税购物</strong> — 单次消费满5000日元可办理消费税退税（需护照）</li>
+          <li><strong>古道沿途</strong> — 神社、古道周边多为现金，务必备足</li>
+        </ul>
+      </div>
+
+      <div class="class-col">
+        <div class="class-col-title">🌡 天气与着装</div>
+        <ul class="class-list">
+          <li><strong>5/4 雨天重点</strong> — 神户转大阪当天有雨且风偏大，穿防泼水外套，行李日务必防滑</li>
+          <li><strong>城市段</strong> — 神户/大阪约14~22°C，长袖或短袖内搭 + 薄外套最稳</li>
+          <li><strong>纪伊胜浦</strong> — 早晚偏凉，温泉后注意保暖；列车日采用分层穿法</li>
+          <li><strong>熊野古道</strong> — 徒步日按阴天可能小雨准备，速干衣裤、防滑鞋、备用袜必带</li>
+        </ul>
+      </div>
+
+      <div class="class-col">
+        <div class="class-col-title">🍽 必吃美食</div>
+        <ul class="class-list">
+          <li><strong>神户</strong> — 寿司、割烹、洋食、神户布丁、元町蛋糕</li>
+          <li><strong>大阪</strong> — 章鱼烧、大阪烧、串炸、551蓬莱猪肉包</li>
+          <li><strong>纪伊胜浦</strong> — 本鲔鱼刺身（クロマグロ）、めはり寿司</li>
+          <li><strong>熊野名物</strong> — 山椒料理、那智黑糖糕、熊野梅酒</li>
+        </ul>
+      </div>
+
+      <div class="class-col">
+        <div class="class-col-title">⚠ 重要提醒</div>
+        <ul class="class-list">
+          <li><strong>くろしお号指定席</strong> — 提前1~2周在JR西日本官网或绿窗口预订</li>
+          <li><strong>温泉旅馆</strong> — 旺季需提前1个月以上预订</li>
+          <li><strong>熊野古道</strong> — 大门坂入口有厕所，古道中途无设施</li>
+          <li><strong>垃圾处理</strong> — 日本街头垃圾桶极少，随身携带垃圾袋</li>
+        </ul>
+      </div>
+
+      <div class="class-col">
+        <div class="class-col-title">📱 网络与App</div>
+        <ul class="class-list">
+          <li><strong>eSIM推荐</strong> — 出发前购买日本eSIM（IIJmio/Docomo），5GB约¥150</li>
+          <li><strong>Apple Pay</strong> — 绑定Suica/ICOCA，手机即可刷卡乘车</li>
+          <li><strong>Google Maps</strong> — 日本导航准确，提前下载离线地图</li>
+          <li><strong>乗換案内</strong> — 换乘查询神器，Yahoo!乗換查时刻表</li>
+          <li><strong>YAMAP</strong> — 离线古道地图，熊野古道路线均有收录</li>
+          <li><strong>Tabelog</strong> — 日本餐厅评价常用工具，查寿司、割烹、居酒屋和咖啡店很方便</li>
+        </ul>
+      </div>
+
+      <div class="class-col">
+        <div class="class-col-title">📋 行前准备清单</div>
+        <ul class="class-list">
+          <li><strong>出发前1个月</strong> — 预订纪伊胜浦温泉旅馆（旺季极易满房）</li>
+          <li><strong>出发前2周</strong> — 购买JR くろしお号指定席（大阪↔紀伊勝浦）</li>
+          <li><strong>出发前1周</strong> — 查好熊野交通巴士时刻表（紀伊勝浦↔大門坂）</li>
+          <li><strong>运动鞋</strong> — 提前穿合脚，防滑底，大门坂石板路湿滑</li>
+          <li><strong>现金</strong> — 备足¥30,000–50,000，古道沿途及神社多为现金</li>
+          <li><strong>护照</strong> — 确认有效期超过6个月</li>
+          <li><strong>御朱印帳</strong> — 可在大阪难波或机场购买，那智大社有限定款</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     FOOTER
+══════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-title">関西の旅 · 令和八年初夏</div>
+    <div class="footer-sub">KANSAI JOURNEY · MAY 2026 · 上海 ✈ 神戸 · 大阪 · 熊野 ✈ 上海</div>
+    <div class="footer-divider"></div>
+    <div class="footer-note">良い旅を · 旅途愉快 · Have a wonderful journey</div>
+  </div>
+</footer>
+
+<script>
+  /* ── PROGRESS BAR ── */
+  const progressBar = document.createElement('div');
+  progressBar.className = 'progress-bar';
+  document.body.prepend(progressBar);
+
+  /* ── BACK TO TOP ── */
+  const btn = document.createElement('button');
+  btn.className = 'back-to-top';
+  btn.innerHTML = '↑';
+  btn.setAttribute('aria-label', '回到顶部');
+  document.body.appendChild(btn);
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ── SCROLL HANDLER ── */
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        const scrollTop = window.scrollY;
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = (scrollTop / docH * 100) + '%';
+        btn.classList.toggle('visible', scrollTop > 500);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  /* ── SCROLL REVEAL ── */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.06 });
+
+  const revealTargets = document.querySelectorAll(
+    '.day-entry, .postcard, .class-col, .sanzan-card, .transfer-route-card, .transfer-mini-card, .weather-card, .sushi-card, .myth-box'
+  );
+  revealTargets.forEach((el, i) => {
+    const delay = (i % 10) * 0.07;
+    el.style.cssText += `opacity:0; transform:translateY(26px); transition: opacity 0.6s ease ${delay}s, transform 0.6s ease ${delay}s;`;
+    io.observe(el);
+  });
+
+  /* ── TICKET STRIP: NUMBERS COUNT UP ── */
+  const ticketIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        ticketIO.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.ticket-item').forEach((el, i) => {
+    el.style.cssText += `opacity:0; transition: opacity 0.4s ease ${i * 0.1}s;`;
+    ticketIO.observe(el);
+  });
+</script>
+</body>
+</html>
